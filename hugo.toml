@@ -8,6 +8,11 @@ defaultContentLanguageInSubdir = true
 enableRobotsTXT = true
 hasCJKLanguage = true
 
+# GA4. The base template calls Hugo's built-in google_analytics.html, which
+# reads this measurement ID.
+[services.googleAnalytics]
+id = "G-GTQ9DBVX6R"
+
 [taxonomies]
 tag = "tags"
 

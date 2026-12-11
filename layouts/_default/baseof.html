@@ -22,7 +22,8 @@
     {{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}
     {{ end }}
 
-    {{ template "_internal/google_analytics.html" . }}
+    {{- /* Production only: a local `hugo server` preview must not send hits to the property. */}}
+    {{- if hugo.IsProduction }}{{ template "_internal/google_analytics.html" . }}{{ end }}
     {{ partial "twitter_cards.html" . }}
     {{ template "_internal/opengraph.html" . }}
     {{ partial "baidu.html" . }}
