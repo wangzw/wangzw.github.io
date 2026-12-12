@@ -97,7 +97,7 @@ The CI build runs with `TZ=Asia/Shanghai` (see `.github/workflows/update-content
 | Test the scripts | `python3 -m unittest discover -s scripts -v` |
 | Check the Markdown renditions of a build | `python3 scripts/check_markdown.py public` |
 
-Hugo version in CI: `0.165.0` (extended). Match locally if debugging rendering differences.
+Hugo version in CI: `0.171.2` (extended), with Dart Sass `1.108.2`; both are pinned in `.github/workflows/update-content.yaml`. Hugo no longer ships a Sass compiler, so a local build needs Dart Sass too (`brew install sass/sass/sass`). Match both versions locally if debugging rendering differences.
 
 ## Deployment
 

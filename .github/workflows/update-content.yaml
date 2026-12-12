@@ -28,7 +28,8 @@ jobs:
       should_deploy: ${{ steps.should-deploy.outputs.value }}
       indexnow_urls: ${{ steps.indexnow.outputs.urls }}
     env:
-      HUGO_VERSION: 0.165.0
+      HUGO_VERSION: 0.171.2
+      DART_SASS_VERSION: 1.108.2
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -68,6 +69,14 @@ jobs:
           else
             echo "value=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Install Dart Sass
+        if: steps.should-deploy.outputs.value == 'true'
+        run: |
+          curl -sfL --output-dir "${{ runner.temp }}" -O "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          mkdir -p "${HOME}/.local"
+          tar -C "${HOME}/.local" -xf "${{ runner.temp }}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          echo "${HOME}/.local/dart-sass" >> "${GITHUB_PATH}"
 
       - name: Install Hugo CLI
         if: steps.should-deploy.outputs.value == 'true'
