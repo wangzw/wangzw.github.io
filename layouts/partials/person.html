@@ -21,4 +21,8 @@
   "image" (site.Params.avatar | absURL) -}}
 {{- with $sameAs }}{{ $person = merge $person (dict "sameAs" .) }}{{ end -}}
 {{- with $alternateNames }}{{ $person = merge $person (dict "alternateName" .) }}{{ end -}}
+{{- with site.Params.author_description }}{{ $person = merge $person (dict "description" .) }}{{ end -}}
+{{- with site.Params.author_job_title }}{{ $person = merge $person (dict "jobTitle" .) }}{{ end -}}
+{{- with site.Params.author_works_for }}{{ $person = merge $person (dict "worksFor" (dict "@type" "Organization" "name" .)) }}{{ end -}}
+{{- with site.Params.author_knows_about }}{{ $person = merge $person (dict "knowsAbout" .) }}{{ end -}}
 {{- return $person -}}

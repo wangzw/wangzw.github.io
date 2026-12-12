@@ -79,7 +79,7 @@ llms_summary = "Personal blog of Zhanwei Wang. Every post is published in Englis
 [[params.projects]]
 name = "peers"
 url = "https://peers.zhanwei.wang/"
-description = "Cross-host messaging for Claude Code sessions"
+description = "Agent-to-agent messaging for Claude Code, Codex and opencode across machines"
 llms = "https://peers.zhanwei.wang/llms.txt"
 
 [params.baidu]
@@ -105,13 +105,17 @@ title = '王占伟'
 
 [languages.zh.params]
 author = "王占伟"
-description = "软件工程师王占伟的个人博客。"
+description = "王占伟的个人博客。数据库内核工程师，HashData 联合创始人，现在的兴趣在 AI。这里记录做软件时学到的东西。"
 motto = "Talk is cheap, so let's talk."
+author_description = "数据库内核工程师，HAWQ 的主要作者，HashData 联合创始人"
+author_job_title = "联合创始人"
+author_works_for = "HashData"
+author_knows_about = ["数据库内核", "Greenplum", "HAWQ", "云原生数据仓库", "AI 基础设施", "AI 与软件开发"]
 
 [[languages.zh.params.projects]]
 name = "peers"
 url = "https://peers.zhanwei.wang/zh/"
-description = "在不同主机上的 Claude Code 会话之间互发消息"
+description = "让不同机器上的 Claude Code、Codex 和 opencode 会话互发消息"
 llms = "https://peers.zhanwei.wang/zh/llms.txt"
 
 [[languages.zh.menu.main]]
@@ -141,8 +145,12 @@ title = 'Zhanwei Wang'
 
 [languages.en.params]
 author = "Zhanwei Wang"
-description = "The personal blog of Zhanwei Wang, a software engineer."
+description = "The personal blog of Zhanwei Wang, a database internals engineer and HashData co-founder now exploring AI. Notes from building software, in English and Chinese."
 motto = "Talk is cheap, so let's talk."
+author_description = "Database internals engineer, HAWQ lead developer and HashData co-founder"
+author_job_title = "Co-founder"
+author_works_for = "HashData"
+author_knows_about = ["Database internals", "Greenplum", "HAWQ", "Cloud-native data warehouses", "AI infrastructure", "AI in software development"]
 
 [[languages.en.menu.main]]
 identifier = "home"
