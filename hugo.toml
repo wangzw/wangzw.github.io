@@ -145,12 +145,12 @@ title = 'Zhanwei Wang'
 
 [languages.en.params]
 author = "Zhanwei Wang"
-description = "The personal blog of Zhanwei Wang, a database internals engineer and HashData co-founder now exploring AI. Notes from building software, in English and Chinese."
+description = "The personal blog of Zhanwei Wang, a database kernel engineer and HashData co-founder now exploring AI. Notes from building software, in English and Chinese."
 motto = "Talk is cheap, so let's talk."
-author_description = "Database internals engineer, HAWQ lead developer and HashData co-founder"
+author_description = "Database kernel engineer, HAWQ lead developer and HashData co-founder"
 author_job_title = "Co-founder"
 author_works_for = "HashData"
-author_knows_about = ["Database internals", "Greenplum", "HAWQ", "Cloud-native data warehouses", "AI infrastructure", "AI in software development"]
+author_knows_about = ["Database kernel development", "Greenplum", "HAWQ", "Cloud-native data warehouses", "AI infrastructure", "AI in software development"]
 
 [[languages.en.menu.main]]
 identifier = "home"
