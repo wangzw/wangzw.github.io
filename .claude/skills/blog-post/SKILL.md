@@ -69,6 +69,7 @@ While writing:
 - Use a list or a table when the material is a list or a table: steps, fields, a comparison along the same dimensions. Do not turn an argument into bullets, and do not pad a list to a round number.
 - Keep the status of every example visible. If it is hypothetical, say so in the sentence. Do not tell an illustration as if it happened.
 - Leave the author's hedges and limits in. "We don't handle this case" and "I'm not sure this generalizes" belong in the post.
+- Give the post a title in one part that states its conclusion. No title plus subtitle joined by a colon or a dash. Keep the English title within 54 characters: the page's `<title>` adds ` // Zhanwei Wang`, and the whole should not pass 70.
 - No keyword repetition for search engines. The description says what the post is about in a sentence or two and does not announce its skeleton ("five forms, five causes, nine remedies").
 
 Write the first version in the language the author gave the material in.
