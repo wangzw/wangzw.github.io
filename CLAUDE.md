@@ -68,7 +68,7 @@ Every post is also published as Markdown at `<post URL>index.md` (linked from th
 
 ### Revising a published post
 
-When you change a post after it was published, set `lastmod` in the front matter of **both** language files, with an explicit `+08:00` offset and the same value in both:
+When you revise what a published post says, set `lastmod` in the front matter of **both** language files, with an explicit `+08:00` offset and the same value in both:
 
 ```toml
 date = "2026-04-27T00:00:00+08:00"
@@ -76,6 +76,8 @@ lastmod = "2026-05-20T10:30:00+08:00"
 ```
 
 Hugo uses `lastmod` for the sitemap `<lastmod>`, JSON-LD `dateModified` and `article:modified_time`; without it they fall back to `date`. The post page shows "Updated <date>" next to the publication date once `lastmod` is a day or more after `date`. The deploy workflow submits a URL to IndexNow only when it is new or its sitemap `lastmod` changed, so a revision without `lastmod` is not announced to search engines.
+
+A new title, description or tags, or a wording fix that leaves what the post says unchanged, is not a revision: leave `lastmod` as it is. Setting it would show "Updated <date>" on an article nobody revised.
 
 ## ⚠️ Date / timezone — the recurring trap
 
@@ -160,5 +162,5 @@ http.host eq "zhanwei.wang" and ends_with(raw.http.request.uri.path, "/")
 - `params.projects` in `hugo.toml` — the author's projects, each a site of its own (currently peers). They are only linked: from the sidebar, the Markdown rendition of the home pages and `/llms.txt` (`llms` is the project's `llms.txt`). `languages.zh.params.projects` repeats the list with the Chinese URLs.
 - Tag pages (`/tags/` and every tag) are indexable and listed in the sitemaps; each takes its description from `page-description.html`. To keep a page out of the index, set `noindex = true` and `sitemap.disable = true` in its front matter. A `cascade` in `hugo.toml` gives the Chinese tags overview its title "标签" (the taxonomy name is not translated by Hugo), so keep it equal to "Tags" in `i18n/zh.toml`.
 - `/posts/` lists the same posts as the home page under its own heading, and nothing links to it. A `cascade` in `hugo.toml` keeps it out of the sitemaps and names the home page as its canonical URL.
-- The About page is `content/about.{en,zh}.md`, linked from the menu by `pageRef` in `hugo.toml`. It carries `date` and `lastmod` like a post: set `lastmod` in both files when it changes (see "Revising a published post"). Keep `date` whenever it has `lastmod`; without it Hugo takes `lastmod` as the publication date and the Markdown rendition prints it as one.
+- The About page is `content/about.{en,zh}.md`, linked from the menu by `pageRef` in `hugo.toml`. It carries `date` and `lastmod` like a post: set `lastmod` in both files when what it says is revised (see "Revising a published post"). Keep `date` whenever it has `lastmod`; without it Hugo takes `lastmod` as the publication date and the Markdown rendition prints it as one.
 - Other templates come from the theme; override by copying into `layouts/` before editing.
