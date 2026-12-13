@@ -4,8 +4,12 @@
     {{- /* The title carries the page number on the second and later pages of a list. */}}
     {{- $pageNumber := partial "pager-number.html" . }}
     {{- $title := cond (eq .Kind "404") (i18n "Page not found" | default "Page not found") .Title }}
+    {{- if eq .Kind "term" }}{{ $title = i18n "Tag title" (dict "Tag" .Title) | default (printf "Tag: %s" .Title) }}{{ end }}
     {{- if gt $pageNumber 1 }}{{ $title = printf "%s - %s" (cond .IsHome .Site.Title $title) (i18n "Page number" (dict "Number" $pageNumber) | default (printf "Page %d" $pageNumber)) }}{{ end }}
-    <title>{{ if and .IsHome (le $pageNumber 1) }}{{ .Site.Title }}{{ else }}{{ $title }}{{ if not .IsHome }} // {{ .Site.Title }}{{ end }}{{ end }}</title>
+    {{- /* The tagline ends the title of a home page and of the pages named in params.tagline_pages. */}}
+    {{- $firstHome := and .IsHome (le $pageNumber 1) }}
+    {{- $tagline := cond (or $firstHome (in .Site.Params.tagline_pages .Path)) .Site.Params.tagline "" }}
+    <title>{{ if $firstHome }}{{ .Site.Title }}{{ else }}{{ $title }}{{ if not .IsHome }} // {{ .Site.Title }}{{ end }}{{ end }}{{ with $tagline }} // {{ . }}{{ end }}</title>
     <link rel="shortcut icon" href="{{ .Site.Params.favicon | default "/favicon.ico" }}" />
     <meta charset="utf-8" />
     {{ hugo.Generator }}
@@ -25,7 +29,7 @@
     {{- /* Production only: a local `hugo server` preview must not send hits to the property. */}}
     {{- if hugo.IsProduction }}{{ template "_internal/google_analytics.html" . }}{{ end }}
     {{ partial "twitter_cards.html" . }}
-    {{ template "_internal/opengraph.html" . }}
+    {{ partial "opengraph.html" . }}
     {{ partial "baidu.html" . }}
 
   </head>

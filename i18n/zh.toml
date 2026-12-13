@@ -1,5 +1,8 @@
 "Home" = "主页"
 "Tags" = "标签"
+"Tag title" = "标签：{{ .Tag }}"
+"Posts tagged" = "这个博客里带“{{ .Tag }}”标签的文章。"
+"All tags" = "这个博客的全部标签。"
 "About" = "关于我"
 "Projects" = "项目"
 "Published" = "发布于"

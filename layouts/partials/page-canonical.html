@@ -1,0 +1,14 @@
+{{- /*
+  The canonical URL of a page: its own permalink, or that of the page whose path its
+  `canonical` parameter names. It never calls .Paginator, which would make Hugo write
+  pager pages for the Markdown output format.
+*/ -}}
+{{- $canonical := .Permalink -}}
+{{- with .Params.canonical -}}
+  {{- with site.GetPage . -}}
+    {{- $canonical = .Permalink -}}
+  {{- else -}}
+    {{- errorf "%s: the canonical page %q does not exist" $.Path . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $canonical -}}

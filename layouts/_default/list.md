@@ -4,7 +4,7 @@
   to the Markdown renditions.
 */ -}}
 {{- $lines := slice (printf "# %s" (cond .IsHome site.Title .Title)) "" -}}
-{{- $lines = $lines | append (printf "[%s](%s)" (i18n "Canonical URL" | default "Canonical URL") .Permalink) "" -}}
+{{- $lines = $lines | append (printf "[%s](%s)" (i18n "Canonical URL" | default "Canonical URL") (partial "page-canonical.html" .)) "" -}}
 {{- with partial "page-description.html" . | replaceRE `\s+` " " -}}
   {{- $lines = $lines | append (printf "> %s" .) "" -}}
 {{- end -}}

@@ -1,12 +1,14 @@
 {{- /*
   Robots meta tag, canonical URL, hreflang alternates, the Markdown alternate of the
   page and JSON-LD for every page except the 404 page. A page opts out of indexing
-  with `noindex = true`, which hugo.toml sets for the tag pages through a cascade.
+  with `noindex = true` in its front matter. A page whose canonical URL is another
+  page (page-canonical.html) carries no hreflang alternates.
   JSON-LD: WebSite + Person on the home pages, BlogPosting on posts and ProfilePage
   on the About page; a field with no value is left out.
 */ -}}
 {{- if ne .Kind "404" -}}
-{{- $canonical := .Permalink -}}
+{{- $canonical := partial "page-canonical.html" . -}}
+{{- $own := eq $canonical .Permalink -}}
 {{- $firstPage := true -}}
 {{- if in (slice "home" "section" "term") .Kind -}}
   {{- with .Paginator -}}
@@ -25,7 +27,7 @@
 <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" />
 {{- end }}
 {{- end }}
-{{- if and $firstPage .IsTranslated }}
+{{- if and $firstPage $own .IsTranslated }}
 {{- /* Sorted: for term pages .AllTranslations comes back in a different order from build to build. */}}
 {{- range sort .AllTranslations "Language.Lang" }}
 <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}" />

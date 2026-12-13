@@ -31,15 +31,6 @@ taxonomy = ["html", "rss", "markdown"]
 term = ["html", "rss", "markdown"]
 page = ["html", "markdown"]
 
-# Tag pages are thin, repeat the site description and are not translated, so they
-# stay out of the sitemaps and are marked noindex (see layouts/partials/seo.html).
-[[cascade]]
-noindex = true
-[cascade.sitemap]
-disable = true
-[cascade.target]
-kind = "{taxonomy,term}"
-
 # The tags overview takes its title from the taxonomy name, which Hugo does not
 # translate. Setting it here puts the Chinese title into <title>, og:title and the
 # heading alike; keep it equal to "Tags" in i18n/zh.toml, which the menu uses.
@@ -49,6 +40,17 @@ title = "标签"
 kind = "taxonomy"
 [cascade.target.sites.matrix]
 languages = ["zh"]
+
+# /posts/ lists the same posts as the home page. It stays out of the sitemaps and
+# names the home page as its canonical URL (layouts/partials/page-canonical.html).
+[[cascade]]
+[cascade.params]
+canonical = "/"
+[cascade.sitemap]
+disable = true
+[cascade.target]
+kind = "section"
+path = "/posts"
 
 # Related posts shown at the end of a post: shared tags decide, the year breaks ties.
 [related]
@@ -71,6 +73,10 @@ author_handle = "wangzw"
 # Share image (og:image / twitter:image) for pages that set no image of their own.
 images = ["avatar.jpeg"]
 llms_summary = "Personal blog of Zhanwei Wang. Every post is published in English and in Chinese."
+# The pages whose <title> ends with the language's tagline as the home page's does;
+# their titles are short without it. The English About title is then 70 characters
+# long, the most a title should have: recount it when the English tagline changes.
+tagline_pages = ["/about", "/tags"]
 
 # The author's projects, each a site of its own. They are linked from the
 # "Projects" section of the sidebar, the Markdown rendition of the home page and
@@ -107,6 +113,7 @@ title = '王占伟'
 author = "王占伟"
 description = "王占伟的个人博客。数据库内核工程师，HashData 联合创始人，现在的兴趣在 AI。这里记录做软件时学到的东西。"
 motto = "Talk is cheap, so let's talk."
+tagline = "数据库内核工程师，HashData 联合创始人"
 author_description = "数据库内核工程师，HAWQ 的主要作者，HashData 联合创始人"
 author_job_title = "联合创始人"
 author_works_for = "HashData"
@@ -147,6 +154,7 @@ title = 'Zhanwei Wang'
 author = "Zhanwei Wang"
 description = "The personal blog of Zhanwei Wang, a database kernel engineer and HashData co-founder now exploring AI. Notes from building software, in English and Chinese."
 motto = "Talk is cheap, so let's talk."
+tagline = "Database kernel engineer, HashData co-founder"
 author_description = "Database kernel engineer, HAWQ lead developer and HashData co-founder"
 author_job_title = "Co-founder"
 author_works_for = "HashData"
