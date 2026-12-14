@@ -111,6 +111,12 @@ jobs:
         if: steps.should-deploy.outputs.value == 'true'
         run: python3 scripts/check_markdown.py public
 
+      # /sitemap.xml repeats the entries of the language sitemaps (layouts/sitemapindex.xml);
+      # a crawler that reads only that file would miss a page it lacks.
+      - name: Check that the root sitemap lists every page
+        if: steps.should-deploy.outputs.value == 'true'
+        run: python3 scripts/check_sitemap.py public
+
       # Runs before the deploy, while the live sitemaps still describe the old site.
       # The script reports problems as warnings and exits 0, so this step cannot block the deploy.
       - name: Find URLs that are new or changed since the live site

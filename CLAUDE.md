@@ -23,7 +23,7 @@ Supplements the `commit-convention` skill.
 - `content`: the `content` submodule, where the posts and pages live
 - `i18n`: `i18n/`, the Chinese interface strings
 - `layouts`: `layouts/`, the template overrides
-- `scripts`: `scripts/`, the IndexNow helper, the Markdown rendition check, their tests and the test of `layouts/robots.txt`
+- `scripts`: `scripts/`, the IndexNow helper, the Markdown rendition check, the sitemap check, their tests and the test of `layouts/robots.txt`
 - `skills`: `.claude/skills/`, the project's own skills
 - `static`: `static/`, the files served from the domain root
 - `theme`: the `themes/m10c` submodule pointer
@@ -98,6 +98,7 @@ The CI build runs with `TZ=Asia/Shanghai` (see `.github/workflows/update-content
 | Pull latest content only | `git submodule update --remote content` |
 | Test the scripts | `python3 -m unittest discover -s scripts -v` |
 | Check the Markdown renditions of a build | `python3 scripts/check_markdown.py public` |
+| Check the root sitemap of a build | `python3 scripts/check_sitemap.py public` |
 
 Hugo version in CI: `0.171.2` (extended), with Dart Sass `1.108.2`; both are pinned in `.github/workflows/update-content.yaml`. Hugo no longer ships a Sass compiler, so a local build needs Dart Sass too (`brew install sass/sass/sass`). Match both versions locally if debugging rendering differences.
 
@@ -158,7 +159,8 @@ http.host eq "zhanwei.wang" and ends_with(raw.http.request.uri.path, "/")
 - `layouts/partials/twitter_cards.html` — replaces Hugo's embedded Twitter card template so the card stays `summary`; the default share image (`params.images`) is the square avatar, which the large-image card would crop.
 - `layouts/partials/llms.html` — publishes `/llms.txt` at the domain root, listing the posts of both languages (linking to their `index.md`; the `: description` part is left out when there is none, brackets in titles are escaped), `params.projects` with the `llms` file of each project in every language, and, under "Optional", the two llms-full files. It publishes the same text as `/index.md`, the Markdown rendition of the root URL, which is an alias page and has none of its own.
 - `layouts/partials/llms-full.html` — publishes `/llms-full.txt` (English) and `/llms-full-zh.txt` (Chinese): the Markdown renditions of all posts of that language, concatenated. It runs on each language's home page so the labels come out in that language.
-- `layouts/robots.txt` — open to every crawler and points to the root sitemap index `/sitemap.xml` (Hugo's built-in template), which lists the two language sitemaps. It holds no `Content-Signal` line: Google reports it as a rule Googlebot ignores and Bing's tester as an error, and with every signal `yes` it says no more than leaving it out.
+- `layouts/sitemapindex.xml` — the root `/sitemap.xml`. Hugo's own template makes it an index of `/en/sitemap.xml` and `/zh/sitemap.xml`; this one lists the pages of both languages itself, so a crawler that fetches only the file `robots.txt` names has every URL. Hugo still builds the two language sitemaps with its own template: the IndexNow comparison reads them (see "Deployment") and they are submitted to Google and Bing. The `<url>` markup here is a copy of that template's, so `scripts/check_sitemap.py` runs after the build and stops the deploy when the root sitemap and the language sitemaps differ in a URL, a `lastmod` or the hreflang alternates; when it does after a Hugo upgrade, copy the markup of the new embedded `sitemap.xml`.
+- `layouts/robots.txt` — open to every crawler and points to the root `/sitemap.xml`, which lists the pages of both languages (`layouts/sitemapindex.xml`). It holds no `Content-Signal` line: Google reports it as a rule Googlebot ignores and Bing's tester as an error, and with every signal `yes` it says no more than leaving it out.
 - `params.projects` in `hugo.toml` — the author's projects, each a site of its own (currently peers). They are only linked: from the sidebar, the Markdown rendition of the home pages and `/llms.txt` (`llms` is the project's `llms.txt`). `languages.zh.params.projects` repeats the list with the Chinese URLs.
 - Tag pages (`/tags/` and every tag) are indexable and listed in the sitemaps; each takes its description from `page-description.html`. To keep a page out of the index, set `noindex = true` and `sitemap.disable = true` in its front matter. A `cascade` in `hugo.toml` gives the Chinese tags overview its title "标签" (the taxonomy name is not translated by Hugo), so keep it equal to "Tags" in `i18n/zh.toml`.
 - `/posts/` lists the same posts as the home page under its own heading, and nothing links to it. A `cascade` in `hugo.toml` keeps it out of the sitemaps and names the home page as its canonical URL.
